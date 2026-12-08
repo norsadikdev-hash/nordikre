@@ -1,0 +1,25 @@
+# Render Blueprint (opsional). Dashboard -> New -> Blueprint -> pilih repo ini.
+services:
+  - type: web
+    name: titan-server
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /ping
+    autoDeploy: true
+    envVars:
+      - key: DB_PATH
+        value: /data/nordikre.db
+      - key: USE_TLS
+        value: "0"
+      - key: MOVETIME_MS
+        value: "300"
+      - key: NORDIKRE_RECOVERY
+        value: NordikRE-RECOVERY-2026-b7f1c9
+      # - key: NORDIKRE_SECRET
+      #   generateValue: true
+    # Disk hanya tersedia di plan berbayar (Starter+). Aktifkan bila perlu:
+    # disk:
+    #   name: nordikre-data
+    #   mountPath: /data
+    #   sizeGB: 1
